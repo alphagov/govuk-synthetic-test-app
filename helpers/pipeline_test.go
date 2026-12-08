@@ -105,7 +105,7 @@ var _ = Describe("GIVEN the Argo + Github deployment pipeline WHEN a release is 
 		postSyncLabel := buildPostSyncLabels(latestTag)
 
 		postSyncOk, err := helpers.GetArgoWorkflowStatus(ctx, envClient, appsNs, postSyncLabel)
-		g.Expect(err).NotTo(HaveOccurred())
+		g.Expect(err).NotTo(HaveOccurred(), "Cannot find Argo post-sync workflow")
 		g.Expect(postSyncOk).To(BeTrue(), "Argo Post Sync workflow Failed")
 	}
 
@@ -113,7 +113,7 @@ var _ = Describe("GIVEN the Argo + Github deployment pipeline WHEN a release is 
 		deployLabel := buildDeployLabels(latestTag, env)
 
 		deployOk, err := helpers.GetArgoWorkflowStatus(ctx, prodClient, appsNs, deployLabel)
-		g.Expect(err).NotTo(HaveOccurred())
+		g.Expect(err).NotTo(HaveOccurred(), "Cannot find Argo deploy workflow")
 		g.Expect(deployOk).To(BeTrue(), "Argo Deploy Image workflow Failed")
 
 		sourceImageTagVal, err := helpers.GetImageTagFromChartRepo(ctx, env)
