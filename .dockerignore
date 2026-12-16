@@ -2,3 +2,4 @@ environment.sh
 vendor/
 *.yaml
 scripts/
+.git/
