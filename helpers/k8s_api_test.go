@@ -22,6 +22,10 @@ var _ = Describe("Synthetic Test Assumed role", Ordered, func() {
 				req, err := http.NewRequest(http_method, url, nil)
 				Expect(err).NotTo(HaveOccurred())
 
+				q := req.URL.Query()
+				q.Set("dryRun", "All")
+				req.URL.RawQuery = q.Encode()
+
 				req.Header.Set("Authorization", "Bearer "+client.Token)
 				req.Header.Set("Accept", "application/yaml")
 
