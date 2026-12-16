@@ -237,7 +237,7 @@ func GetGHCRImageDigest(ctx context.Context, repo, tag, token string) (string, e
 }
 
 func GetImageTagFromChartRepo(ctx context.Context, env string) (string, error) {
-	url := fmt.Sprintf("http://raw.githubusercontent.com/alphagov/govuk-helm-charts/refs/heads/main/charts/app-config/image-tags/%s/govuk-synthetic-test-app-canary", env)
+	url := fmt.Sprintf("https://raw.githubusercontent.com/alphagov/govuk-helm-charts/refs/heads/main/charts/app-config/image-tags/%s/govuk-synthetic-test-app-canary", env)
 	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
 		return "", fmt.Errorf("failed to create GET request: %w", err)
