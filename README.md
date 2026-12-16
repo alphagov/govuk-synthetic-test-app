@@ -1,4 +1,4 @@
-# GOV.UK Synthetic test app
+# GOV.UK Synthetic test app - test
 
 This is a synthetic test app used to run Ginkgo tests to test the deployment pipeline for the GOV.UK infrastructure.
 
