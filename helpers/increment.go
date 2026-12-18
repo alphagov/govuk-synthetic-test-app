@@ -36,12 +36,22 @@ func IncrementCanaryVersion(ctx context.Context, repoUrl, beforeCommitTag, githu
 
 	versionFilePath := filepath.Join(tempDir, ".version")
 
-	versionStr := strings.TrimSpace(string(beforeCommitTag))
-	if versionStr == "" {
+	tagVersionStr := strings.TrimSpace(string(beforeCommitTag))
+	if tagVersionStr == "" {
 		return "", fmt.Errorf(".version file is empty")
 	}
 
-	newVersion, err := incrementVersion(versionStr)
+	fileVersion, err := os.ReadFile(versionFilePath)
+	if err != nil {
+		return "", fmt.Errorf("failed to read file version: %w", err)
+	}
+
+	fileVersionStr := strings.TrimSpace(string(fileVersion))
+	if tagVersionStr == "" {
+		return "", fmt.Errorf(".version file is empty")
+	}
+
+	newVersion, err := incrementVersion(tagVersionStr, fileVersionStr)
 	if err != nil {
 		return "", fmt.Errorf("failed to increment version: %w", err)
 	}
@@ -62,12 +72,23 @@ func IncrementCanaryVersion(ctx context.Context, repoUrl, beforeCommitTag, githu
 	return headSha, err
 }
 
-func incrementVersion(versionStr string) (string, error) {
-	cleanVersionStr := strings.TrimPrefix(versionStr, "v")
-	version, err := strconv.Atoi(cleanVersionStr)
+func incrementVersion(tagVersion, fileVersion string) (string, error) {
+	cleanTagVersionStr := strings.TrimPrefix(tagVersion, "v")
+	cleanFileVersionStr := strings.TrimPrefix(fileVersion, "v")
+
+	tagVersionNum, err := strconv.Atoi(cleanTagVersionStr)
 	if err != nil {
-		return "", fmt.Errorf("unsupported version format: %s", versionStr)
+		return "", fmt.Errorf("unsupported version format: %d", tagVersionNum)
 	}
 
-	return fmt.Sprintf("v%d", version+1), nil
+	fileVersionNum, err := strconv.Atoi(cleanFileVersionStr)
+	if err != nil {
+		return "", fmt.Errorf("unsupported version format: %d", fileVersionNum)
+	}
+
+	if fileVersionNum > tagVersionNum {
+		return fmt.Sprintf("v%d", fileVersionNum+1), nil
+	}
+
+	return fmt.Sprintf("v%d", tagVersionNum+1), nil
 }
