@@ -51,7 +51,7 @@ func IncrementCanaryVersion(ctx context.Context, repoUrl, beforeCommitTag, githu
 		return "", fmt.Errorf(".version file is empty")
 	}
 
-	newVersion, err := incrementVersion(tagVersionStr, fileVersionStr)
+	newVersion, err := incrementVersion(ctx, tagVersionStr, fileVersionStr)
 	if err != nil {
 		return "", fmt.Errorf("failed to increment version: %w", err)
 	}
@@ -72,7 +72,7 @@ func IncrementCanaryVersion(ctx context.Context, repoUrl, beforeCommitTag, githu
 	return headSha, err
 }
 
-func incrementVersion(tagVersion, fileVersion string) (string, error) {
+func incrementVersion(ctx context.Context, tagVersion, fileVersion string) (string, error) {
 	cleanTagVersionStr := strings.TrimPrefix(tagVersion, "v")
 	cleanFileVersionStr := strings.TrimPrefix(fileVersion, "v")
 
@@ -87,6 +87,10 @@ func incrementVersion(tagVersion, fileVersion string) (string, error) {
 	}
 
 	if fileVersionNum > tagVersionNum {
+		err := pushMissingTag(ctx, fmt.Sprintf("v%d", tagVersionNum+1))
+		if err != nil {
+			return "", err
+		}
 		return fmt.Sprintf("v%d", fileVersionNum+1), nil
 	}
 

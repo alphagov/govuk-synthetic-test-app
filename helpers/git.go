@@ -31,6 +31,22 @@ func clone(ctx context.Context, repoUrl, tempDir string) error {
 	return nil
 }
 
+func pushMissingTag(ctx context.Context, version string) error {
+	cmd := exec.CommandContext(ctx, "git", "tag", version)
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("failed to locally add tag: %w, output: %s", err, string(output))
+	}
+
+	cmd = exec.CommandContext(ctx, "git", "push", "origin", version)
+	output, err = cmd.CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("failed to push tags to origin: %w, output: %s", err, string(output))
+	}
+
+	return nil
+}
+
 func commitAndPush(ctx context.Context, repoDir, repoUrl, sourceBranch string) error {
 	targetBranch := "main"
 
