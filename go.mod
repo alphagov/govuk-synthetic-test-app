@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.51.1
 	github.com/aws/aws-sdk-go-v2/config v1.34.2
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.2
-	github.com/aws/aws-sdk-go-v2/service/eks v1.107.1
+	github.com/aws/aws-sdk-go-v2/service/eks v1.108.2
 	github.com/aws/aws-sdk-go-v2/service/sts v1.57.2
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/onsi/ginkgo/v2 v2.37.0
